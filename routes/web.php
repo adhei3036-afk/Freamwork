@@ -1,7 +1,7 @@
-```php
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MahasiswaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -11,7 +11,7 @@ Route::get('/halo', function () {
     return 'Halo, selamat datang di Laravel 13!';
 });
 
-// Arrow function (lebih ringkas)
+// Arrow function
 Route::get('/waktu', fn () => now()->format('d-m-Y H:i:s'));
 
 // Parameter wajib
@@ -19,7 +19,7 @@ Route::get('/profil/{nama}', function (string $nama) {
     return "Halo, {$nama}!";
 });
 
-// Parameter opsional (beri nilai default)
+// Parameter opsional
 Route::get('/kategori/{nama?}', function (?string $nama = 'semua') {
     return "Menampilkan kategori: {$nama}";
 });
@@ -57,7 +57,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 Route::redirect('/beranda', '/');
 
-// Dieksekusi bila tidak ada route yang cocok (letakkan paling bawah)
+// Route untuk Controller Mahasiswa
+Route::get('/profil', [MahasiswaController::class, 'profil'])
+    ->name('mahasiswa.profil');
+
+Route::get('/mahasiswa', [MahasiswaController::class, 'daftar'])
+    ->name('mahasiswa.daftar');
+
+Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail'])
+    ->name('mahasiswa.detail');
+
+// Route fallback harus berada paling bawah
 Route::fallback(function () {
     return response('Halaman tidak ditemukan (kustom).', 404);
-});
+}); 
