@@ -1,73 +1,98 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\JurusanController;
+use App\Http\Controllers\MataKuliahController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 Route::get('/halo', function () {
-    return 'Halo, selamat datang di Laravel 13!';
+    return 'Halo Laravel';
 });
 
-// Arrow function
-Route::get('/waktu', fn () => now()->format('d-m-Y H:i:s'));
-
-// Parameter wajib
-Route::get('/profil/{nama}', function (string $nama) {
-    return "Halo, {$nama}!";
+Route::get('/waktu', function () {
+    return date('H:i:s');
 });
 
-// Parameter opsional
-Route::get('/kategori/{nama?}', function (?string $nama = 'semua') {
-    return "Menampilkan kategori: {$nama}";
+Route::get('/profil/{nama}', function ($nama) {
+    return 'Nama saya ' . $nama;
 });
 
-// Lebih dari satu parameter
-Route::get('/kelas/{kode}/mahasiswa/{nim}', function (string $kode, string $nim) {
-    return "Kelas {$kode}, NIM {$nim}";
+Route::get('/kategori/{nama?}', function ($nama = 'Umum') {
+    return 'Kategori: ' . $nama;
 });
 
-Route::get('/artikel/{id}', function (int $id) {
-    return "Artikel nomor {$id}";
+Route::get('/kelas/{kode}/mahasiswa/{nim}', function ($kode, $nim) {
+    return 'Kode kelas: ' . $kode . ', NIM: ' . $nim;
+});
+
+Route::get('/artikel/{id}', function ($id) {
+    return 'Artikel dengan ID: ' . $id;
 })->whereNumber('id');
 
-Route::get('/pengguna/{username}', function (string $username) {
-    return "Pengguna: {$username}";
+Route::get('/pengguna/{username}', function ($username) {
+    return 'Username: ' . $username;
 })->whereAlpha('username');
 
-Route::get('/kode/{kode}', function (string $kode) {
-    return "Kode: {$kode}";
+Route::get('/kode/{kode}', function ($kode) {
+    return 'Kode: ' . $kode;
 })->where('kode', '[A-Z]{3}[0-9]{2}');
 
-Route::view('/tentang', 'tentang')->name('tentang');
+Route::get('/tentang', function () {
+    return view('tentang');
+})->name('tentang');
 
 Route::get('/kontak', function () {
-    return view('kontak', ['email' => 'info@kampus.ac.id']);
+    return view('kontak');
 })->name('kontak');
 
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', fn () => 'Dashboard Admin')
-        ->name('dashboard');
-
-    Route::get('/pengaturan', fn () => 'Pengaturan Admin')
-        ->name('pengaturan');
-});
-
-Route::redirect('/beranda', '/');
-
-// Route untuk Controller Mahasiswa
-Route::get('/profil', [MahasiswaController::class, 'profil'])
-    ->name('mahasiswa.profil');
-
-Route::get('/mahasiswa', [MahasiswaController::class, 'daftar'])
+// Route mahasiswa
+Route::get('/mahasiswa', [App\Http\Controllers\MahasiswaController::class, 'daftar'])
     ->name('mahasiswa.daftar');
 
-Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail'])
+Route::get('/mahasiswa/{nim}', [App\Http\Controllers\MahasiswaController::class, 'detail'])
     ->name('mahasiswa.detail');
 
-// Route fallback harus berada paling bawah
-Route::fallback(function () {
-    return response('Halaman tidak ditemukan (kustom).', 404);
-}); 
+Route::get('/profil', [App\Http\Controllers\MahasiswaController::class, 'profil'])
+    ->name('mahasiswa.profil');
+
+// Route admin
+Route::get('/admin/dashboard', function () {
+    return 'Halaman Dashboard Admin';
+})->name('admin.dashboard');
+
+Route::get('/admin/pengaturan', function () {
+    return 'Halaman Pengaturan Admin';
+})->name('admin.pengaturan');
+
+// Redirect
+Route::redirect('/beranda', '/');
+
+// Route daftar dan detail jurusan
+Route::get('/jurusan', [JurusanController::class, 'index']);
+Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
+
+Route::get('/jurusan', [JurusanController::class, 'index'])
+->name('jurusan.index');
+
+Route::get('/jurusan/create', [JurusanController::class, 'create'])
+->name('jurusan.create');
+
+Route::post('/jurusan', [JurusanController::class, 'store'])
+->name('jurusan.store');
+
+// Route Mata Kuliah
+Route::get('/matakuliah', [MataKuliahController::class, 'index'])
+    ->name('matakuliah.index');
+
+Route::get('/matakuliah/create', [MataKuliahController::class, 'create'])
+    ->name('matakuliah.create');
+
+Route::post('/matakuliah', [MataKuliahController::class, 'store'])
+    ->name('matakuliah.store');
+
+Route::get('/matakuliah/{id}', [MataKuliahController::class, 'show'])
+    ->whereNumber('id')
+    ->name('matakuliah.show');

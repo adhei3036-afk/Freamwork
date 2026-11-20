@@ -1,4 +1,3 @@
-```php
 @extends('layouts.app')
 
 @section('title', 'Detail Mahasiswa')
@@ -25,4 +24,3 @@
         Kembali ke daftar mahasiswa
     </a>
 @endsection
-```
