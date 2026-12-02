@@ -2,26 +2,51 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Tambah Jurusan</title>
+    <title>Daftar Jurusan</title>
 </head>
 <body>
-    <h1>Tambah Jurusan</h1>
 
-    <form action="{{ route('jurusan.store') }}" method="POST">
-        @csrf
+    <h1>Daftar Jurusan</h1>
 
-        <label>Kode Jurusan:</label>
-        <input type="text" name="kode" required>
-        <br><br>
+    @if (session('success'))
+        <p>{{ session('success') }}</p>
+    @endif
 
-        <label>Nama Jurusan:</label>
-        <input type="text" name="nama" required>
-        <br><br>
+    <a href="{{ route('jurusan.create') }}">Tambah Jurusan</a>
 
-        <button type="submit">Simpan</button>
-    </form>
+    <br><br>
 
-    <br>
-    <a href="{{ route('jurusan.index') }}">Kembali</a>
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Kode Jurusan</th>
+                <th>Nama Jurusan</th>
+                <th>Jenjang</th>
+                <th>Akreditasi</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach ($jurusans as $jurusan)
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $jurusan->kode }}</td>
+                    <td>{{ $jurusan->nama }}</td>
+                    <td>{{ $jurusan->jenjang }}</td>
+                    <td>{{ $jurusan->akreditasi }}</td>
+                    <td>{{ $jurusan->keterangan }}</td>
+                    <td>
+                        <a href="{{ route('jurusan.show', $jurusan->id) }}">Detail</a>
+                        |
+                        <a href="{{ route('jurusan.edit', $jurusan->id) }}">Ubah</a>
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+
 </body>
 </html>

@@ -20,7 +20,7 @@
     <br><br>
 
     <table border="1" cellpadding="8" cellspacing="0">
-        <thead>
+        <thead> 
             <tr>
                 <th>Nomor</th>
                 <th>Kode Mata Kuliah</th>

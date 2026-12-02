@@ -7,21 +7,16 @@ use App\Models\MataKuliah;
 
 class MataKuliahController extends Controller
 {
-    // Menampilkan seluruh data mata kuliah
     public function index()
     {
         $matakuliahs = MataKuliah::orderBy('kode_mk')->get();
 
         return view('matakuliah.index', compact('matakuliahs'));
     }
-
-    // Menampilkan form tambah mata kuliah
     public function create()
     {
         return view('matakuliah.create');
     }
-
-    // Memproses dan menyimpan data mata kuliah
     public function store(Request $request)
     {
         $request->validate([
@@ -40,7 +35,6 @@ class MataKuliahController extends Controller
             ->with('success', 'Data mata kuliah berhasil ditambahkan.');
     }
 
-    // Menampilkan detail mata kuliah berdasarkan ID
     public function show($id)
     {
         $matakuliah = MataKuliah::findOrFail($id);
